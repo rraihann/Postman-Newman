@@ -1,0 +1,22 @@
+name: Newman API Tests
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: "Run tests"
+    runs-on: ubuntu-latest
+    environment: staging
+    defaults:
+      run:
+        working-directory: ./
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: "Install newman"
+        run: "npm install -g newman"
+      - name: "Run tests"
+        run: "newman run Test/PostmanTest.postman_collection.json -e Test/ReqResDev.postman_environment.json"
